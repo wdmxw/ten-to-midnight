@@ -115,3 +115,4 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-t
 @media (max-height:560px){#panel.menu .acts{margin-top:5px}#panel.menu .tiny{margin:4px 0}}
 #ready{pointer-events:none}#ready i{display:none;font-style:normal}
 @media (max-height:560px){#ready{flex-wrap:nowrap;white-space:nowrap;padding:1px 8px;max-width:none;bottom:2px;border-radius:7px;font-size:12.5px!important}#ready span{display:none}#ready i{display:inline}}
+.time th button{font-weight:700;color:#1f4f5a;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;margin:-4px -3px;width:calc(100% + 6px)}.time th button:hover{background:#ffd35c;border-radius:5px}@media (max-height:560px){.time th button{padding:10px 4px}}
