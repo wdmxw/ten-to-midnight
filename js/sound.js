@@ -4,8 +4,9 @@ let AC = null, master = null, bed = null, fx = null, dst = null; // dst: where n
 const LOUD = 1.15;
 function soundOn() {
   if (!AC) { const K = window.AudioContext || window.webkitAudioContext; if (!K) return; try { AC = new K(); } catch { return; } master = AC.createGain(); master.gain.value = G.sound ? LOUD : 0; const lim = AC.createDynamicsCompressor(); lim.threshold.value = -9; lim.ratio.value = 12; lim.attack.value = 0.003; master.connect(lim); lim.connect(AC.destination); dst = master; fx = AC.createGain(); fx.gain.value = 2.1; fx.connect(master); startBed(); }
-  if (AC.state === 'suspended') AC.resume().catch(() => {});
+  if (AC.state !== 'running' && AC.state !== 'closed' && !document.hidden) AC.resume().catch(() => {}); // iPhones also say 'interrupted'
 }
+function soundRest() { if (!AC || AC.state === 'closed') return; if (document.hidden) AC.suspend().catch(() => {}); else soundOn(); } // quiet while the page is out of sight
 function setSound(on) { G.sound = on; if (master) master.gain.setTargetAtTime(on ? LOUD : 0, AC.currentTime, 0.05); }
 const noiseBuf = () => { const b = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
 let NB = null;
