@@ -4,7 +4,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:500 17px/1.42 "Trebuchet MS","Segoe UI",Verdana,sans-serif;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
 button:focus-visible,.spot:focus-visible,textarea:focus-visible{outline:3px solid #ffd35c;outline-offset:2px}
-h1,h2,h3{font-family:"Arial Narrow","Trebuchet MS","Segoe UI",sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1,h2,h3{font-family:"Arial Narrow","Trebuchet MS","Segoe UI",sans-serif;font-weight:700;line-height:1.1;margin:0}
 #app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--deep)}
 #top{display:flex;align-items:center;gap:14px;padding:7px 12px;background:var(--teal);color:var(--cream);border-bottom:3px solid var(--brass)}
 #clock{background:#0a1418;border:2px solid var(--brass);border-radius:9px;padding:2px 11px;min-width:136px;text-align:center;line-height:1.05}
