@@ -9,7 +9,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const clockText = (T, sec = true) => { const s = Math.floor(clamp(T, 0, 660)), m = 50 + Math.floor(s / 60), h = m >= 60 ? '00' : '23'; return `${h}:${String(m % 60).padStart(2, '0')}${sec ? ':' + String(s % 60).padStart(2, '0') : ''}`; };
 
-const freshG = () => ({ v: 1, lang: null, sound: true, started: false, loops: 0, ms: 0, facts: {}, fresh: {}, heard: {}, sc: {}, ends: {}, help: {}, tried: {}, seen: {}, seenEv: {}, been: {}, tut: {}, notes: '', quiet: 0, learned: 0, chap: 1, done: null, last: 0, L: null });
+const freshG = () => ({ v: 1, lang: null, sound: true, slow: false, big: false, started: false, loops: 0, ms: 0, facts: {}, fresh: {}, heard: {}, sc: {}, ends: {}, help: {}, tried: {}, seen: {}, seenEv: {}, been: {}, tut: {}, notes: '', quiet: 0, learned: 0, chap: 1, done: null, last: 0, L: null });
 const freshL = () => ({ T: 0, place: 'a', plans: {}, moved: {}, f: {}, items: {}, said: {}, sc: {}, ev: {} });
 let G = freshG(), L = freshL(), wiped = false;
 
