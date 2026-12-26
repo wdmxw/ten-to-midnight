@@ -32,6 +32,7 @@ function voice(n, s) { // a few soft syllables, so that you hear who is talking
 // Every carriage has small noises of its own. They mean nothing that isn't also written or drawn somewhere.
 function ambient(at, k) {
   const p = L.place, r = Math.random, T = L.T, clack = (n, v) => { for (let i = 0; i < n; i++) hiss(at + i * 0.13 + r() * 0.04, 0.03, 1900 + r() * 500, v, 'bandpass', 3); };
+  if ('absd'.includes(p) && r() < 0.09) { const f = 105 + r() * 110, n = 4 + Math.floor(r() * 5); for (let i = 0; i < n; i++) tone(at + i * 0.17 + r() * 0.04, 0.13, f * (0.88 + r() * 0.3), 0.02, 'sine', f * 0.9); } // voices behind a wall
   if (p === 'a') { if (k % 5 === 0) hiss(at, 1.3, 210, 0.17, 'bandpass', 5); if (k % 5 === 2) hiss(at, 1.1, 620, 0.05, 'bandpass', 4); } // somebody snores in number 1
   else if (p === 'b') { if (isInside('kessler') && r() < 0.6) { clack(3 + Math.floor(r() * 5), 0.03); if (r() < 0.2) tone(at + 0.9, 0.25, 2100, 0.008); } if (isInside('ott') && r() < 0.35) hiss(at + r() * 0.5, 0.25 + r() * 0.3, 1500 + r() * 900, 0.012, 'bandpass', 2); } // a typewriter in 7, a radio in 6
   else if (p === 's') { if (r() < 0.25) hiss(at, 1.8, 480 + r() * 300, 0.075, 'bandpass', 7); } // wind at the windows
