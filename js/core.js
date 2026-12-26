@@ -16,9 +16,10 @@ let G = freshG(), L = freshL(), wiped = false;
 const has = (k) => !!(G.facts[k] || G.tried[k]);
 const know = (s) => !s || s.split(' ').every((k) => (k[0] === '!' ? !has(k.slice(1)) : k.split('|').some(has)));
 
+let noSave = false; try { localStorage.setItem(SAVE + '?', '1'); localStorage.removeItem(SAVE + '?'); } catch { noSave = true; }
 function save() {
   if (wiped || !G.started) return;
-  try { G.L = L; G.last = Date.now(); G.lang = lang; localStorage.setItem(SAVE, JSON.stringify(G)); } catch { /* no room, or not allowed: play on without saving */ }
+  try { G.L = L; G.last = Date.now(); G.lang = lang; localStorage.setItem(SAVE, JSON.stringify(G)); noSave = false; } catch { noSave = true; /* no room, or not allowed: play on, and tell the player once */ }
 }
 const isObj = (o) => o && typeof o === 'object' && !Array.isArray(o);
 function mend(o, model) { // keeps what is usable of a saved object, fills in the rest
